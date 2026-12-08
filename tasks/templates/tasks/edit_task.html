@@ -1,0 +1,101 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Edit Task</title>
+
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="logo">TaskFlow</h2>
+
+            <nav>
+
+                <a href="{% url 'dashboard' %}">
+                    🏠 Dashboard
+                </a>
+
+                <a href="{% url 'add_task' %}">
+                    ➕ Add Task
+                </a>
+
+                <a href="{% url 'all_tasks' %}" class="active">
+                    📋 All Tasks
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+
+                <div>
+                    <h1>Edit Task</h1>
+                    <p>Update your task details.</p>
+                </div>
+
+            </header>
+
+
+            <section class="task-section">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% for field in form %}
+
+                        <div class="form-group">
+
+                            {{ field.label_tag }}
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <p class="error-message">
+                                    {{ error }}
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <button type="submit" class="add-button">
+                        Update Task
+                    </button>
+
+                    <a href="{% url 'all_tasks' %}" class="view-all-button">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

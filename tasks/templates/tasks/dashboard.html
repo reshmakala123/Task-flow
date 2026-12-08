@@ -1,0 +1,188 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="logo">TaskFlow</h2>
+
+            <nav>
+
+                <a href="{% url 'dashboard' %}" class="active">
+                    🏠 Dashboard
+                </a>
+
+                <a href="{% url 'add_task' %}">
+                    ➕ Add Task
+                </a>
+
+                <a href="{% url 'all_tasks' %}">
+                    📋 All Tasks
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your TaskFlow dashboard.</p>
+                </div>
+
+                <a href="{% url 'add_task' %}" class="add-button">
+                    + Add New Task
+                </a>
+
+            </header>
+
+
+            <!-- Success Message -->
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="success-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <!-- Dashboard Cards -->
+            <section class="dashboard-cards">
+
+                <div class="card">
+
+                    <h3>Total Tasks</h3>
+
+                    <h2>{{ total_tasks }}</h2>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Pending Tasks</h3>
+
+                    <h2>{{ pending_tasks }}</h2>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Completed Tasks</h3>
+
+                    <h2>{{ completed_tasks }}</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Tasks -->
+            <section class="task-section">
+
+                <h2>Recent Tasks</h2>
+
+                {% if tasks %}
+
+                    {% for task in tasks|slice:":5" %}
+
+                        <div class="task-item">
+
+                            <div>
+
+                                <h3>{{ task.title }}</h3>
+
+                                <p>{{ task.description }}</p>
+
+                                <small>
+                                    Due Date: {{ task.due_date }}
+                                </small>
+
+                            </div>
+
+
+                            <div>
+
+                                {% if task.is_completed %}
+
+                                    <span class="completed-status">
+                                        Completed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="pending-status">
+                                        Pending
+                                    </span>
+
+                                    <form method="POST"
+                                          action="{% url 'complete_task' task.id %}">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="complete-button">
+                                            Mark as Completed
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <a href="{% url 'all_tasks' %}" class="view-all-button">
+                        View All Tasks
+                    </a>
+
+                {% else %}
+
+                    <p>No tasks available yet.</p>
+
+                    <a href="{% url 'add_task' %}" class="add-button">
+                        Create Your First Task
+                    </a>
+
+                {% endif %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
